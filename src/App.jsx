@@ -8,6 +8,7 @@ import Mensagem from './Mensagem';
 import Alerta from './Alerta';
 import Contador from './Contador'
 import Formulario from './Formulario'
+import Tarefas from './Tarefas'
 
 function App() {
   return (
@@ -37,7 +38,7 @@ function App() {
       <Alerta tipo="danger" texto="O meu nada novo alerta!" />   
 
 
-      <Formulario />
+      <Tarefas />
 
     </div>
   );
