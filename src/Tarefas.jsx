@@ -49,7 +49,16 @@ function Tarefas() {
         setDadosSubmetidos(null);
     }
 
-    
+    function limparDado(id) {
+        setTarefas(tarefas.filter((tarefa) => tarefa.id !== id));
+        setDadosSubmetidos(null);
+    }
+
+    function limparLista(id) {
+        setTarefas([]);
+        setDadosSubmetidos(null);
+    }
+
 
 
     return (
@@ -84,6 +93,9 @@ function Tarefas() {
 
                     <button type="button" className="btn btn-outline-secondary"
                         onClick={newtarefa}>Nova Tarefa</button>
+
+                    <button type="button" className="btn btn-outline-danger"
+                        onClick={limparLista}>Limpar lista</button>
                 </form>
             </div>
 
@@ -109,6 +121,8 @@ function Tarefas() {
                             <h5>{tarefa.titulo}</h5>
                             <p>{tarefa.data}</p>
                             <p>{tarefa.descricao}</p>
+                            <button type="button" className="btn btn-outline-danger"
+                                onClick={() => limparDado(tarefa.id)}>Eliminar</button>
                         </li>
                     ))}
                 </ul>
