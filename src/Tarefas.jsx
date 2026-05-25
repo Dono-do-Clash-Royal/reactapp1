@@ -56,7 +56,7 @@ function Tarefas() {
 
     function limparLista(id) {
         setTarefas([]);
-        setDadosSubmetidos(null);
+        setnewtarefa(null);
     }
 
 
@@ -88,13 +88,13 @@ function Tarefas() {
                     {/* Botões de ação */}
                     <button className="btn btn-success mr-2">Enviar</button>
 
-                    <button type="button" className="btn btn-outline-secondary"
+                    <button type="button" className="btn btn-outline-secondary mr-2"
                         onClick={limparFormulario}>Limpar</button>
 
-                    <button type="button" className="btn btn-outline-secondary"
+                    <button type="button" className="btn btn-outline-warning mr-2"
                         onClick={newtarefa}>Nova Tarefa</button>
 
-                    <button type="button" className="btn btn-outline-danger"
+                    <button type="button" className="btn btn-outline-danger mr-2"
                         onClick={limparLista}>Limpar lista</button>
                 </form>
             </div>
