@@ -1,5 +1,35 @@
 npm run dev
 
+
+import Mensagem from './Mensagem';
+import Alerta from './Alerta';
+import Contador from './Contador'
+import Formulario from './Formulario'
+//import Tarefas from './Tarefas'
+//import Notas from './Notas'
+          <h1 className="text-center text-primary">Olá React!</h1>
+      <p className="lead text-center">
+        Este é o teu primeiro componente React.
+      </p>
+      {/* Evento onClick em React usa camelCase e chama uma função */}
+      <button
+        className="btn btn-success d-block mx-auto"
+        onClick={() => alert('Olá, João Xavier!')}
+      >
+        Clica-me!
+      </button>
+
+      <Contador />
+
+      {/* Cada componente recebe props diferentes */}
+      {/* <Mensagem mytext="Bem-vindo à tua primeira aplicação React!" /> */}
+      {/* <Mensagem mytext="Os componentes permitem reutilizar código!" /> */}
+
+       {/*<Alerta tipo="success" texto="O meu novo alerta!" />   
+      /*<Alerta tipo="warning" texto="O meu menos novo alerta!" />   
+      /<Alerta tipo="danger" texto="O meu nada novo alerta!" />*
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

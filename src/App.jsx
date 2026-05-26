@@ -4,41 +4,60 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
-import Mensagem from './Mensagem';
-import Alerta from './Alerta';
-import Contador from './Contador'
-import Formulario from './Formulario'
-import Tarefas from './Tarefas'
+
 
 function App() {
+
   return (
+
     <div className="container mt-4">
-      <h1 className="text-center text-primary">Olá React!</h1>
-      <p className="lead text-center">
-        Este é o teu primeiro componente React.
-      </p>
-      {/* Evento onClick em React usa camelCase e chama uma função */}
-      <button
-        className="btn btn-success d-block mx-auto"
-        onClick={() => alert('Olá, João Xavier!')}
-      >
-        Clica-me!
-      </button>
 
-      <Contador />
+        <p class="h1">Cálculo de Nota Final</p>
+        <p class="h1">Dados do Aluno</p>
 
-
-      <h1 className="text-center">Componentes e Props</h1>
-      {/* Cada componente recebe props diferentes */}
-      <Mensagem mytext="Bem-vindo à tua primeira aplicação React!" />
-      <Mensagem mytext="Os componentes permitem reutilizar código!" />
-
-      <Alerta tipo="success" texto="O meu novo alerta!" />   
-      <Alerta tipo="warning" texto="O meu menos novo alerta!" />   
-      <Alerta tipo="danger" texto="O meu nada novo alerta!" />   
-
-
-      <Tarefas />
+function Tabelas() {
+    // Estado único "formData" guarda todos os campos do formulário num objeto
+    const [formData, setFormData] = useState({
+        nome_do_Aluno: '',
+        nota_do_Teste: '',
+        (%)testes: '',
+        nota_dos_trabalhos: '',
+        (%)trabalhos: '',
+        nota_das_Atitudes: ''
+        (%)trabalhos: ''
+    });
+    // Guarda os dados submetidos (para mostrar depois do envio)
+    const [dadosSubmetidos, setDadosSubmetidos] = useState(null);
+    // Esta função é chamada quando o formulário é submetido
+    function handleSubmit(e) {
+        e.preventDefault(); // impede o recarregamento da página
+        setDadosSubmetidos(formData); // guarda os dados preenchidos
+    }
+    // Limpa o formulário e os dados apresentados
+    function limparFormulario() {
+        setFormData({ nome_do_Aluno: '', nota_do_Teste: '', (%)testes: '', nota_dos_trabalhos: '', (%)trabalhos: '', nota_das_Atitudes: '' });
+        setDadosSubmetidos(null);
+    }
+    return (
+        <div className="mt-4">
+            W
+            {/* Mostra os dados submetidos se existirem */}
+            {dadosSubmetidos && (
+                <div className="card mt-4">
+                    <div className="card-body">
+                        <h5 className="card-title">Dados Recebidos</h5>
+                        <p><strong>Nome do Aluno:</strong> {dadosSubmetidos.nome_do_Aluno}</p>
+                        <p><strong>Nota do Teste:</strong> {dadosSubmetidos.nota_do_Teste}</p>
+                        <p><strong>(%):</strong> {dadosSubmetidos.(%)testes}</p>
+                        <p><strong>Nota dos Trabalhos:</strong> {dadosSubmetidos.nota_dos_trabalhos}</p>
+                        <p><strong>(%):</strong> {dadosSubmetidos.(%)trabalhos}</p>
+                        <p><strong>Nota das Atitudes:</strong> {dadosSubmetidos.nota_das_Atitudes}</p>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
 
     </div>
   );
