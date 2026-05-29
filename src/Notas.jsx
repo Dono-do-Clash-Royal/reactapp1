@@ -12,8 +12,24 @@ function Notas() {
         nota_das_Atitudes: ''
     });
 
+    const [resultado, setresultado] = useState('por favor preencha os campos e clique em calcular para obter a nota final');
+    const [percent, setPercent] = useState(60);
+    const [trabalhos, setTrabalhos] = useState(20);
+    const [Atitudes, setAtitudes] = useState(20);
+
     const [tarefas, setTarefas] = useState([]);
     const [dadosSubmetidos, setDadosSubmetidos] = useState(null);
+
+    if (percent + trabalhos + Atitudes !== 100) {
+        setresultado('A soma dos percentuais deve ser igual a 100%');
+    } else {
+        setresultado(`A Nota final é: ${calcNotaFinal()}`);
+    }
+
+    function calcNotaFinal() {
+
+        return notaFinal.toFixed(2);
+    }
 
     function handleSubmit(e) {
         e.preventDefault();
@@ -30,7 +46,8 @@ function Notas() {
             testes: '',
             nota_dos_trabalhos: '',
             trabalhos: '',
-            nota_das_Atitudes: ''
+            nota_das_Atitudes: '',
+            Atitudes: ''
         });
     }
 
@@ -145,12 +162,12 @@ function Notas() {
                         />
                     </div>
                     <div className="col-sm-3 form-group">
-                        <label>(%)Trabalhos:</label>
+                        <label>(%)Atitudes:</label>
                         <input
                             type="number"
                             className="form-control"
-                            value={formData.trabalhosTbm}
-                            onChange={(e) => setFormData({ ...formData, trabalhosTbm: e.target.value })}
+                            value={formData.Atitudes}
+                            onChange={(e) => setFormData({ ...formData, Atitudes: e.target.value })}
                             min="0"
                             max="20"
                             step="1.0"
@@ -158,10 +175,14 @@ function Notas() {
                         />
                     </div>
                 </div>
-                <button type="submit" className="btn btn-primary mr-2">Calcular</button>
-                    <button type="button" className="btn btn-danger mr-2"
-                        onClick={limparFormulario}>Limpar</button>
+
+
+                <button type="button" className="btn btn-primary mr-2">Calcular</button>
+                <button type="button" className="btn btn-danger mr-2"
+                    onClick={limparFormulario}>Limpar</button>
             </form>
+
+
 
             <div className="col-12 mt-4">
                 {dadosSubmetidos && (
